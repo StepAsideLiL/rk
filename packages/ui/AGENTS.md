@@ -32,11 +32,18 @@ Vite apps; there is no build step.
 - `src/primitive/primitives.test.ts` — Vitest coverage for primitive state and
   part attributes.
 - `src/react/<name>/<name>.tsx` — the React rendering of a primitive via
-  `createParts`; every file starts with `"use client"`.
-- `src/react/<name>/index.ts` — exports one component's React parts.
-- `src/react/index.ts` — React part exports for the `@rk/ui/react` entry.
+  `createParts`; every file starts with `"use client"`. Each component owns its
+  Tailwind classes in this file and merges the caller's `className` with `cn`.
+- `src/react/<name>/index.ts` — exports one component's React parts. Multi-part
+  components export a composite object such as `Dialog.Root` and
+  `Dialog.Trigger`; single-part components stay callable.
+- `src/react/index.ts` — React component exports for the `@rk/ui/react` entry.
+- `src/lib/cn.ts` — the `cn` class-name helper (`clsx` + `tailwind-merge`) and
+  `cnPart`, which resolves state-dependent `className` functions.
 - `src/style/global.css` — the exported `@rk/ui/global.css` stylesheet:
-  Tailwind import, theme tokens, `@theme` utilities, and shared styles.
+  Tailwind import, theme tokens, `@theme` utilities, base styles, and the
+  `@source` directive that scans `src/react` for component classes. It contains
+  no component styles.
 - `oxfmt.config.ts` and `oxlint.config.ts` — package formatting and lint rules.
 - `README.md`, `vitest.config.ts`, and `tsconfig.json` — package introduction,
   test setup, and typechecking.
@@ -47,20 +54,36 @@ Vite apps; there is no build step.
   changing a component.
 - Keep primitives framework-free: no React imports, no DOM access, and no
   styling. Each framework renders them from its own folder.
-- React parts must come from `createParts` in `src/react/<name>/<name>.tsx` and
-  re-export from `src/react/<name>/index.ts` and `src/react/index.ts`.
-  Primitives re-export from `src/primitive/<name>/index.ts` and
-  `src/primitive/index.ts`.
+- React parts must come from `createParts`, or `usePart`/`usePrimitive` for
+  hand-written components, in `src/react/<name>/<name>.tsx` and re-export from
+  `src/react/<name>/index.ts` and `src/react/index.ts`. Primitives re-export
+  from `src/primitive/<name>/index.ts` and `src/primitive/index.ts`.
+- Export multi-part components as composite objects, for example
+  `<Dialog.Root>`, `<Dialog.Trigger>`, `<HColumn.Root>`, `<HColumn.Cell>`,
+  `<Sidebar.Root>`, `<Sidebar.Container>`, and `<Sidebar.ToggleButton>`.
+  Single-part components stay callable, such as `Button` and
+  `ThemeToggleButton`.
 - To support another frontend library, add `src/<framework>/`, a
   `./<framework>` export, and the matching `@ui-sdk/<framework>` adapter
   package. The primitives do not change.
 - Primitives report changes through `createChange` and declare
   `agent: { actions }`; the app controls values with `<key>` / `on<Key>Change`.
-- Components render no styles; style parts from `data-slot` and state
-  attributes. `src/style/global.css` declares `@layer ui-sdk;`; apps import
+- Components own their Tailwind styles in their React file. Do not add component
+  styles to `src/style/global.css`; it holds only the Tailwind import, theme
+  tokens, base styles, and the `@source` directive. Apps import
   `@rk/ui/global.css`.
-- `tailwindcss` is a package dependency so the exported stylesheet can resolve
-  the Tailwind import.
+- Style parts with Tailwind utilities and `data-slot`/state variants. Write the
+  Tailwind classes directly in the component's `className` prop and merge the
+  caller's `className` with `cn`; use `cnPart` when the caller may pass a
+  state-dependent `className` function. Do not add component CSS classes.
+- Use `cva` from `class-variance-authority` for component variants. Call the
+  cva function with the selected variant and merge its output with `cn`; do not
+  write variant class strings as separate variables.
+- `src/style/global.css` declares `@layer ui-sdk;` and scans `src/react` with
+  `@source "../react"` so Tailwind generates the component classes.
+- `tailwindcss`, `class-variance-authority`, `clsx`, and `tailwind-merge` are
+  package dependencies so the exported stylesheet and components can resolve
+  them.
 - Keep this package source-only. Do not add a build step unless the consumption
   model changes.
 - Add or update Vitest coverage for primitive state, part attributes, and

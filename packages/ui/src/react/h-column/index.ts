@@ -1,1 +1,1 @@
-export { HColumn, HColumnCell } from "./h-column";
+export { HColumn } from "./h-column";

@@ -1,4 +1,4 @@
-import { Sidebar, SidebarContainer, SidebarToggleButton } from "@rk/ui/react";
+import { Sidebar } from "@rk/ui/react";
 
 import { UiPage } from "../components/ui-page";
 
@@ -24,17 +24,17 @@ export default function SidebarPage() {
       description="A resizable, collapsible sidebar. Drag the handle to resize it, or press the toggle button to collapse it to 0 width."
     >
       <section className="border-border bg-card text-card-foreground flex h-105 overflow-hidden rounded-xl border">
-        <Sidebar
+        <Sidebar.Root
           defaultWidth={260}
           minWidth={180}
           maxWidth={420}
-          className="ui-sidebar flex h-full shrink-0"
+          className="flex h-full shrink-0"
         >
-          <SidebarToggleButton className="ui-sidebar-toggle">
+          <Sidebar.ToggleButton>
             <SidebarIcon />
-          </SidebarToggleButton>
+          </Sidebar.ToggleButton>
 
-          <SidebarContainer className="ui-sidebar-container">
+          <Sidebar.Container>
             <nav className="flex flex-col gap-1 p-3">
               <p className="text-muted-foreground px-2 pb-2 text-xs font-semibold tracking-wide uppercase">
                 Workspace
@@ -49,8 +49,8 @@ export default function SidebarPage() {
                 </a>
               ))}
             </nav>
-          </SidebarContainer>
-        </Sidebar>
+          </Sidebar.Container>
+        </Sidebar.Root>
 
         <div className="text-muted-foreground flex flex-1 flex-col gap-2 border-l border-dashed p-6 text-sm">
           <p className="text-foreground font-medium">Sidebar content area</p>

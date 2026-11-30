@@ -1,14 +1,4 @@
-import {
-  Dialog,
-  DialogBackdrop,
-  DialogBody,
-  DialogClose,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogHeaderTitle,
-  DialogTrigger,
-} from "@rk/ui/react";
+import { Dialog } from "@rk/ui/react";
 
 import { UiPage } from "../components/ui-page";
 
@@ -33,23 +23,23 @@ export default function DialogPage() {
     >
       <section className="border-border bg-card text-card-foreground flex flex-col gap-4 rounded-xl border p-6">
         <div className="flex flex-wrap items-center gap-3">
-          <Dialog name="Setting" closeOnOutsidePress={false}>
-            <DialogTrigger className="ui-button">Open settings dialog</DialogTrigger>
+          <Dialog.Root name="Setting" closeOnOutsidePress={false}>
+            <Dialog.Trigger>Open settings dialog</Dialog.Trigger>
 
-            <DialogBackdrop className="ui-dialog-backdrop fixed inset-0" />
+            <Dialog.Backdrop className="fixed inset-0" />
 
-            <DialogContent
+            <Dialog.Content
               ratio={16 / 9}
-              className="ui-dialog-content fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
             >
-              <DialogHeader className="ui-dialog-header">
-                <DialogHeaderTitle className="ui-dialog-title" />
-                <DialogClose aria-label="Close" className="ui-dialog-close">
+              <Dialog.Header>
+                <Dialog.HeaderTitle />
+                <Dialog.Close aria-label="Close" variant="icon">
                   <XIcon />
-                </DialogClose>
-              </DialogHeader>
+                </Dialog.Close>
+              </Dialog.Header>
 
-              <DialogBody className="ui-dialog-body">
+              <Dialog.Body>
                 <div className="flex flex-col gap-4">
                   <label className="flex flex-col gap-1.5 text-sm">
                     Workspace name
@@ -68,39 +58,39 @@ export default function DialogPage() {
                     />
                   </label>
                   <p className="text-muted-foreground text-sm">
-                    Pressing outside will not close this dialog. Use the close button, Cancel, Save,
-                    or Escape.
+                    Pressing outside this dialog does not close it. Use the close button, Cancel,
+                    Save, or Escape.
                   </p>
                 </div>
-              </DialogBody>
+              </Dialog.Body>
 
-              <DialogFooter className="ui-dialog-footer">
-                <DialogClose className="ui-button">Cancel</DialogClose>
-                <DialogClose className="ui-button ui-button-primary">Save changes</DialogClose>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
+              <Dialog.Footer>
+                <Dialog.Close>Cancel</Dialog.Close>
+                <Dialog.Close variant="primary">Save changes</Dialog.Close>
+              </Dialog.Footer>
+            </Dialog.Content>
+          </Dialog.Root>
 
-          <Dialog name="About this demo">
-            <DialogTrigger className="ui-button">Open dismissible dialog</DialogTrigger>
-            <DialogBackdrop className="ui-dialog-backdrop" />
-            <DialogContent className="ui-dialog-content" ratio={4 / 3}>
-              <DialogHeader className="ui-dialog-header">
-                <DialogHeaderTitle className="ui-dialog-title" />
-                <DialogClose aria-label="Close" className="ui-dialog-close">
+          <Dialog.Root name="About this demo">
+            <Dialog.Trigger>Open dismissible dialog</Dialog.Trigger>
+            <Dialog.Backdrop />
+            <Dialog.Content ratio={4 / 3}>
+              <Dialog.Header>
+                <Dialog.HeaderTitle />
+                <Dialog.Close aria-label="Close" variant="icon">
                   <XIcon />
-                </DialogClose>
-              </DialogHeader>
-              <DialogBody className="ui-dialog-body">
+                </Dialog.Close>
+              </Dialog.Header>
+              <Dialog.Body>
                 <p className="text-sm">
                   This one closes on an outside press. The title above comes from the dialog name.
                 </p>
-              </DialogBody>
-              <DialogFooter className="ui-dialog-footer">
-                <DialogClose className="ui-button ui-button-primary">Close</DialogClose>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
+              </Dialog.Body>
+              <Dialog.Footer>
+                <Dialog.Close variant="primary">Close</Dialog.Close>
+              </Dialog.Footer>
+            </Dialog.Content>
+          </Dialog.Root>
         </div>
       </section>
     </UiPage>

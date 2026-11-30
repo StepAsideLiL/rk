@@ -34,8 +34,8 @@ monorepo.
 - `src/components/` holds shared UI such as the app frame and `ui-page.tsx`.
 - `src/utils/theme.ts` holds theme detection and the keyboard toggle.
 - `@rk/ui/global.css` (from `packages/ui/src/style/global.css`) defines the
-  Tailwind import, shadcn-style oklch tokens, `@theme` utilities, and shared
-  component styles.
+  Tailwind import, shadcn-style oklch tokens, `@theme` utilities, base styles,
+  and the `@source` directive that scans the React components for their classes.
 - `react-router.config.ts` enables SPA mode and points the app directory at
   `src`; `vite.config.ts` wires the React Router and Tailwind plugins, the
   editor source aliases, and prebundles the entry/UI deps to avoid first-load

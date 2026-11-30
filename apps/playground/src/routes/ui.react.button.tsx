@@ -11,17 +11,11 @@ export default function ButtonPage() {
       <section className="border-border bg-card text-card-foreground flex flex-col gap-4 rounded-xl border p-6">
         <h2 className="text-sm font-semibold">Tooltip</h2>
         <div className="flex flex-wrap items-center gap-3">
-          <Button tooltip="Click me" className="ui-button">
-            Click me
-          </Button>
-          <Button tooltip="Saves the document" tooltipSide="bottom" className="ui-button">
+          <Button tooltip="Click me">Click me</Button>
+          <Button tooltip="Saves the document" tooltipSide="bottom">
             Save with a bottom tooltip
           </Button>
-          <Button
-            tooltip="Opens the release notes"
-            tooltipSide="right"
-            className="ui-button ui-button-primary"
-          >
+          <Button tooltip="Opens the release notes" tooltipSide="right" variant="primary">
             Release notes
           </Button>
         </div>
@@ -30,8 +24,8 @@ export default function ButtonPage() {
       <section className="border-border bg-card text-card-foreground flex flex-col gap-4 rounded-xl border p-6">
         <h2 className="text-sm font-semibold">Without a tooltip</h2>
         <div className="flex flex-wrap items-center gap-3">
-          <Button className="ui-button">No tooltip</Button>
-          <Button className="ui-button ui-button-primary">Also no tooltip</Button>
+          <Button>No tooltip</Button>
+          <Button variant="primary">Also no tooltip</Button>
         </div>
       </section>
     </UiPage>
